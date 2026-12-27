@@ -37,12 +37,12 @@ The orders come from the closed-form bound of the article (Theorem 1, Corollary 
 |---|---|---|---|
 | `1_flops_vs_stages` | **Figure 5a** — FLOPs by stage | `ex_adap_M2L_full_and_fixed_flops_test.py`, `ex_adap_M2L_full_der_by_diff_flops_test.py`, `ex_adap_M2L_levelwise_flops_test.py` | `flop_results.py` |
 | `2_order_dist_vs_separation` | **Figures 2 and 3** — distribution of selected orders | `ex_adap_M2L_full_r_dist.py` | `plot_order_dist_vs_theta.py` |
-| `3_function_bounds` | **Tables 3 and 4** — far-field error against the bounds of Theorem 5 | `Theorem5_bounds.py` | — |
+| `3_function_bounds` | **Tables 7 and 8** — far-field error against the bounds of Theorem 5 | `Theorem5_bounds.py` | — |
 | `4_root_bounds` | **Table 9** — kernel tolerance to root accuracy (Proposition 7,8) | `check_proposition7_adap_full.py`, `check_proposition7_fixed.py`, `check_proposition7_levelwise.py` | — |
-| `5_flop_percentages` | **Table 5** (Sturm–Liouville) and **Table 6** (random data) — FLOP reductions,  **Figure 4, table 7** (stage-share) | `table_m2l_flops.py`, `table_random_reductions.py`,'stage_share_vs_order.py' | — |
+| `5_flop_percentages` | **Table 3** (Sturm–Liouville) and **Table 4** (random data) — FLOP reductions,  **Figure 4, table 5** (stage-share) | `table_m2l_flops.py`, `table_random_reductions.py`,'stage_share_vs_order.py' | — |
 | `6_root_accuracy` | **Table 10** (roots against LAPACK `dlaed4`) and **Table 11** (random data against direct evaluation) | `table_roots_lapack.py`, `table_random_direct.py` | — |
 | `7_plot_root_vs_tolerance` | **Figure 5b** — maximum root error against `tau_f`| `plot_roots_error_three.py` | (same script) |
-| `7_plot_root_vs_tolerance` | **table 8** precision cap corollary 12| 'check_corollary12_cap.py' | ~ |
+| `7_plot_root_vs_tolerance` | **table 6** precision cap corollary 12| 'check_corollary12_cap.py' | ~ |
 | `8_timing_plot` | **Figures 6, 7** — wall-clock times | `fmm_timings.py`, `timing_vs_n_extrapolate.py`, `timing_vs_lapack_extrapolate.py` | (same scripts) |
 
 ### `1_flops_vs_stages`
@@ -64,16 +64,16 @@ The three drivers run the three routines and write their operation counts to pic
 Run the driver once for each combination you want to plot, then run the plot script.
 
 ### `3_function_bounds`
-`Theorem5_bounds.py` verifies the far-field bounds of Theorem 5 (function and derivative) against the exact far-field sums for the Sturm–Liouville data (Table 3) and for random data (Table 4).
+`Theorem5_bounds.py` verifies the far-field bounds of Theorem 5 (function and derivative) against the exact far-field sums for the Sturm–Liouville data (Table 7) and for random data (Table 8).
 
 ### `4_root_bounds`
 The three `check_proposition7_*` scripts run the same check for the three truncation schemes (adaptive M2L, fixed global, fixed per level). 
-also run check_proposition8_* to get the column under prop 8.
+also run check_proposition8_* to get the column under prop 8. (table 9)
 
 ### `5_flop_percentages`
-- `table_m2l_flops.py` — Table 5. By default only the M2L stage is counted. To count all stages, **uncomment line 33**: `STAGES = ("P2M", "M2M", "M2L")`.
-- `table_random_reductions.py` — Table 6 (random data), including the "single, full" and "10 it., full" columns.
-- 'stage_share_vs_order.py' - Figure 4 (Share of the M2L stage in the model FLOP count of one evaluation of f and f′), also prints table 7.
+- `table_m2l_flops.py` — Table 3. By default only the M2L stage is counted. To count all stages, **uncomment line 33**: `STAGES = ("P2M", "M2M", "M2L")`.
+- `table_random_reductions.py` — Table 4 (random data), including the "single, full" and "10 it., full" columns.
+- 'stage_share_vs_order.py' - Figure 4 (Share of the M2L stage in the model FLOP count of one evaluation of f and f′), also prints table 5.
 
 ### `6_root_accuracy`
 - `table_roots_lapack.py` — Table 10: all `N` roots against LAPACK `dlaed4`, for direct evaluation and adaptive M2L at several `tau_f`.
@@ -81,7 +81,7 @@ also run check_proposition8_* to get the column under prop 8.
 
 ### `7_plot_root_vs_tolerance`
 `plot_roots_error_three.py` draws Figure 5b: the maximum root error against `tau_f` for the three schemes, with the theoretical guarantee as a dashed line.
-'check_corollary12_cap.py' checks corollary 12 and produces table 8
+'check_corollary12_cap.py' checks corollary 12 and produces table 6
 
 ### `8_timing_plot`
 - `fmm_timings.py` — Figure 6: one evaluation of `f` and `f'` for the four FMM variants.
