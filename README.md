@@ -76,8 +76,8 @@ also run check_proposition8_* to get the column under prop 8.
 - 'stage_share_vs_order.py' - Figure 4 (Share of the M2L stage in the model FLOP count of one evaluation of f and f′), also prints table 7.
 
 ### `6_root_accuracy`
-- `table_roots_lapack.py` — Table 9: all `N` roots against LAPACK `dlaed4`, for direct evaluation and adaptive M2L at several `tau_f`.
-- `table_random_direct.py` — Table 10: random data, FMM roots against direct evaluation, with the maximum number of Newton iterations.
+- `table_roots_lapack.py` — Table 10: all `N` roots against LAPACK `dlaed4`, for direct evaluation and adaptive M2L at several `tau_f`.
+- `table_random_direct.py` — Table 11: random data, FMM roots against direct evaluation, with the maximum number of Newton iterations.
 
 ### `7_plot_root_vs_tolerance`
 `plot_roots_error_three.py` draws Figure 5b: the maximum root error against `tau_f` for the three schemes, with the theoretical guarantee as a dashed line.
