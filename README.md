@@ -38,10 +38,11 @@ The orders come from the closed-form bound of the article (Theorem 1, Corollary 
 | `1_flops_vs_stages` | **Figure 5a** — FLOPs by stage | `ex_adap_M2L_full_and_fixed_flops_test.py`, `ex_adap_M2L_full_der_by_diff_flops_test.py`, `ex_adap_M2L_levelwise_flops_test.py` | `flop_results.py` |
 | `2_order_dist_vs_separation` | **Figures 2 and 3** — distribution of selected orders | `ex_adap_M2L_full_r_dist.py` | `plot_order_dist_vs_theta.py` |
 | `3_function_bounds` | **Tables 3 and 4** — far-field error against the bounds of Theorem 5 | `Theorem5_bounds.py` | — |
-| `4_root_bounds` | **Table 8** — kernel tolerance to root accuracy (Proposition 7,8) | `check_proposition7_adap_full.py`, `check_proposition7_fixed.py`, `check_proposition7_levelwise.py` | — |
+| `4_root_bounds` | **Table 9** — kernel tolerance to root accuracy (Proposition 7,8) | `check_proposition7_adap_full.py`, `check_proposition7_fixed.py`, `check_proposition7_levelwise.py` | — |
 | `5_flop_percentages` | **Table 5** (Sturm–Liouville) and **Table 6** (random data) — FLOP reductions,  **Figure 4, table 7** (stage-share) | `table_m2l_flops.py`, `table_random_reductions.py`,'stage_share_vs_order.py' | — |
-| `6_root_accuracy` | **Table 9** (roots against LAPACK `dlaed4`) and **Table 10** (random data against direct evaluation) | `table_roots_lapack.py`, `table_random_direct.py` | — |
-| `7_plot_root_vs_tolerance` | **Figure 5b** — maximum root error against `tau_f` | `plot_roots_error_three.py` | (same script) |
+| `6_root_accuracy` | **Table 10** (roots against LAPACK `dlaed4`) and **Table 11** (random data against direct evaluation) | `table_roots_lapack.py`, `table_random_direct.py` | — |
+| `7_plot_root_vs_tolerance` | **Figure 5b** — maximum root error against `tau_f`| `plot_roots_error_three.py` | (same script) |
+| `7_plot_root_vs_tolerance` | **table 8** precision cap corollary 12| 'check_corollary12_cap.py' | ~ |
 | `8_timing_plot` | **Figures 6, 7** — wall-clock times | `fmm_timings.py`, `timing_vs_n_extrapolate.py`, `timing_vs_lapack_extrapolate.py` | (same scripts) |
 
 ### `1_flops_vs_stages`
@@ -80,6 +81,7 @@ also run check_proposition8_* to get the column under prop 8.
 
 ### `7_plot_root_vs_tolerance`
 `plot_roots_error_three.py` draws Figure 5b: the maximum root error against `tau_f` for the three schemes, with the theoretical guarantee as a dashed line.
+'check_corollary12_cap.py' checks corollary 12 and produces table 8
 
 ### `8_timing_plot`
 - `fmm_timings.py` — Figure 6: one evaluation of `f` and `f'` for the four FMM variants.
